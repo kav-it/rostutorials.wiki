@@ -1,9 +1,9 @@
 ### Установка
-[Home](https://github.com/ethereum/wiki/wiki/)
+[[Home]]
 
 ### Уроки
-* Начальный уровень
-  + [Home](https://github.com/ethereum/wiki/wiki/)
+* [[Начальный уровень]]
+  + sdfsdf
   + ываыва
   + ываыва
 * Продвинутый уровень
