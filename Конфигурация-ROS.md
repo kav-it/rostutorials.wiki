@@ -22,7 +22,7 @@ fi
 ```
 
 ## Рабочее пространство ROS
-1. Создание рабочего пространства проекта выполняется командой **catkin_init_workspace**. 
+1 Создание рабочего пространства проекта выполняется командой **catkin_init_workspace**. 
 ```
 (trusty)user@ubuntu:~$ mkdir -p ~/catkin_ws/src
 (trusty)user@ubuntu:~$ cd ~/catkin_ws/src
@@ -30,7 +30,7 @@ fi
 Creating symlink "/home/user/catkin_ws/src/CMakeLists.txt" pointing to "/opt/ros/jade/share/catkin/cmake/toplevel.cmake"
 ```
 
-2. Инициализация рабочего пространства
+2 Инициализация рабочего пространства
 ```
 (trusty)user@ubuntu:~/catkin_ws/src$ cd ~/catkin_ws/
 (trusty)user@ubuntu:~/catkin_ws$ catkin_make
@@ -83,7 +83,7 @@ Install space: /home/user/catkin_ws/install
 ####
 ```
 
-3. Добавление в переменные окружения пути рабочего пространства
+3 Добавление в переменные окружения пути рабочего пространства
 ```
 (trusty)user@ubuntu:~/catkin_ws$ echo $ROS_PACKAGE_PATH
 /opt/ros/jade/share:/opt/ros/jade/stacks
