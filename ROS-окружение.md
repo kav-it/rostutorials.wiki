@@ -8,3 +8,11 @@ ROSLISP_PACKAGE_DIRECTORIES=
 ROS_DISTRO=jade
 ROS_ETC_DIR=/opt/ros/jade/etc/ros
 ```
+Данные переменные окружения устанавливаются из .bashrc, модифицированный при установке ROS
+```
+(trusty)user@ubuntu:~$ cat ~/.bashrc | tail
+.....
+if [ -f /opt/ros/jade/setup.bash ]; then
+  source /opt/ros/jade/setup.bash
+fi
+```
