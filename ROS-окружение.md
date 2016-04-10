@@ -1,3 +1,7 @@
+Оригинал: http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
+
+## Переменные окружения
+
 ROS для работы нужны переменные окружения. Проверить их наличие можно командой
 ```{r, engine='shell', count_lines, code_block_name}
 (trusty)user@ubuntu:~$ printenv | grep ROS
@@ -16,3 +20,5 @@ if [ -f /opt/ros/jade/setup.bash ]; then
   source /opt/ros/jade/setup.bash
 fi
 ```
+
+## Рабочее пространство ROS
