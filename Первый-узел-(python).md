@@ -61,4 +61,25 @@ if __name__ == '__main__':
 pub = rospy.Publisher('chatter', String, queue_size=10)
 rospy.init_node('talker', anonymous=True)
 ```
-Следующей строков **rospy.init_node** выполняется регистрация узла в системе ROS с именем *talker*. **Важно**: имя узла должно быть записано в формате [*base*](Термины), т.е. не должно начинаться с префикса прямого слеша. 
+Следующей строков **rospy.init_node** выполняется регистрация узла в системе ROS с именем *talker*. **Важно**: имя узла должно быть записано в формате [*base*](Термины), т.е. не должно начинаться содержать символов прямого слеша ('/'). 
+
+```
+rate = rospy.Rate(10) # 10hz
+```
+Строка создает объект rate (тип Rate). Параметр 10 означает частоту: 10 Гц = 10 раз в секунду. 
+
+*Прим*: Объект rate удобно использовать, вместо прямого вызова sleep. 
+```
+rate.sleep() vs time.sleep(100)
+```
+
+Код, представленный ниже, представляет собой бесконечный цикл (с проверкой нажатия Ctrl+C или завершения работы ROS вызовом *rospy.is_shutdown()*)
+```{r, engine='python'}
+while not rospy.is_shutdown():
+    hello_str = "hello world %s" % rospy.get_time()
+    rospy.loginfo(hello_str)
+    pub.publish(hello_str)
+    rate.sleep()
+```
+Внутри цикла вызывается метод *pub.publish(hello_str)* передающий в опубликованный топик *pub* строку вида: "hello_world " каждые 100 мс (10 раз в секунду)
+Строка *rospy.loginfo(hello_str)* записывает в лог ROS-а (см. /rosout) публикуемую строку (для отладки)
