@@ -32,7 +32,7 @@ drwxrwxr-x 2 user user 4096 Apr 11 04:58 src
 rosed my_package talker.py
 ```
 Содержимое выглядит так
-```python
+```{r, engine='python', count_lines, code_block_name}
 #!/usr/bin/env python
 # Текст лицензии удален для уменьшения размера
 
