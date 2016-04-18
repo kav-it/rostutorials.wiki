@@ -132,3 +132,29 @@ def listener():
 Строка **rospy.Subscriber("chatter", String, callback)** выполняется подписку созданного узла на топик "chatter". Тип данных топика: String (2-й параметр). callback (3-й параметр) - метод, который будет вызван при получении данных
 
 Строка **rospy.spin()** переводит узел в бесконечное ожидания завершения работы узла. 
+
+### Проверка работы 
+1. Запустить ROS (как фоновый процесс, чтобы не плодить терминалы)
+```
+(trusty)user@ubuntu:~/catkin_ws$ roscore &
+```
+
+2. Запустить узел, публикующий топик
+```
+(trusty)user@ubuntu:~/catkin_ws$ rosrun my_package talker.py 
+[INFO] [WallTime: 1460960294.010422] hello world 1460960294.01
+[INFO] [WallTime: 1460960294.111639] hello world 1460960294.11
+[INFO] [WallTime: 1460960294.211588] hello world 1460960294.21
+[INFO] [WallTime: 1460960294.310740] hello world 1460960294.31
+[INFO] [WallTime: 1460960294.410865] hello world 1460960294.41
+[INFO] [WallTime: 1460960294.511687] hello world 1460960294.51
+```
+
+3. Запустить узле, принимающий данные из топика
+```
+(trusty)user@ubuntu:~$ rosrun my_package listener.py 
+[INFO] [WallTime: 1460960359.912949] /listener_24430_1460960359685I heard hello world 1460960359.91
+[INFO] [WallTime: 1460960360.012027] /listener_24430_1460960359685I heard hello world 1460960360.01
+[INFO] [WallTime: 1460960360.113067] /listener_24430_1460960359685I heard hello world 1460960360.11
+[INFO] [WallTime: 1460960360.213021] /listener_24430_1460960359685I heard hello world 1460960360.21
+```
