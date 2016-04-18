@@ -98,7 +98,7 @@ while not rospy.is_shutdown():
 ```python
 (trusty)user@ubuntu:~$ roscd my_package/scripts/
 (trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ wget https://raw.github.com/ros/ros_tutorials/indigo-devel/rospy_tutorials/001_talker_listener/listener.py
-chmod +x listener.py
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ chmod +x listener.py
 ```
 
 Скачанный код представлен ниже
