@@ -83,3 +83,39 @@ while not rospy.is_shutdown():
 ```
 Внутри цикла вызывается метод *pub.publish(hello_str)* передающий в опубликованный топик *pub* строку вида: "hello_world " каждые 100 мс (10 раз в секунду)
 Строка *rospy.loginfo(hello_str)* записывает в лог ROS-а (см. /rosout) публикуемую строку (для отладки)
+
+Запустим созданный узел, для оценки его работоспособности
+```shell
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ rosrun my_package talker.py 
+[INFO] [WallTime: 1460958600.491729] hello world 1460958600.49
+[INFO] [WallTime: 1460958600.592346] hello world 1460958600.59
+[INFO] [WallTime: 1460958600.692156] hello world 1460958600.69
+...
+```
+
+### Подписка на топик
+Скачаем скрип-заготовку для реализации кода подписчика
+```python
+(trusty)user@ubuntu:~$ roscd my_package/scripts/
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ wget https://raw.github.com/ros/ros_tutorials/indigo-devel/rospy_tutorials/001_talker_listener/listener.py
+```
+
+Скачанный код представлен ниже
+```{r, engine='python'}
+#!/usr/bin/env python
+# Текст лицензии удален для уменьшения размера
+
+import rospy
+from std_msgs.msg import String
+
+def callback(data):
+    rospy.loginfo(rospy.get_caller_id() + 'I heard %s', data.data)
+
+def listener():
+
+    # В ROS, все узлы имеют уникальные имена. Если одновременной запускаются If two nodes with the same
+    # 2 узла с одним именем, первый запущенный выгружается, а последний запущенный остается. 
+    # Флаг anonymous=True flag указывает rospy выбрать уникальное имя для узла.
+    # Т.о. можно запускать одновременно несколько подписчиков
+    rospy.init_node('listener', anonymous=True)
+```
