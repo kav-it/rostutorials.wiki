@@ -3,8 +3,6 @@
 ### Реализация функции Издатель (publisher)
 Перейдем в директории пакета **my_package**, созданного в предыдущих главах.
 ```
-roscd my_package
-```
 (trusty)user@ubuntu:~$ roscd my_package/
 (trusty)user@ubuntu:~/catkin_ws/src/my_package$ ls -la
 total 28
@@ -15,4 +13,45 @@ drwxrwxr-x 3 user user 4096 Apr 11 04:58 include
 -rw-rw-r-- 1 user user  508 Apr 11 05:10 package.xml
 drwxrwxr-x 2 user user 4096 Apr 11 04:58 src
 ```
+
+Создадим в директории пакета папку **scripts** для хранения скрипта python
+```
+(trusty)user@ubuntu:~/catkin_ws/src/my_package$ mkdir scripts
+(trusty)user@ubuntu:~/catkin_ws/src/my_package$ cd scripts/
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ 
+```
+
+Загрузим готовую заготовку примера [talker.py](https://raw.github.com/ros/ros_tutorials/indigo-devel/rospy_tutorials/001_talker_listener/talker.py) и сделаем скрипт выполняемым
+```
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ wget https://raw.github.com/ros/ros_tutorials/indigo-devel/rospy_tutorials/001_talker_listener/talker.py
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ chmod +x talker.py
+```
+
+Содержимое скачанного скрипта можно просмотреть командой
+```
+rosed my_package talker.py
+```
+Содержимое выглядит так
+```python
+#!/usr/bin/env python
+# Текст лицензии удален для уменьшения размера
+
+import rospy
+from std_msgs.msg import String
+
+def talker():
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+    rospy.init_node('talker', anonymous=True)
+    rate = rospy.Rate(10) # 10hz
+    while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
 ```
