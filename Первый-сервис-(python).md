@@ -48,7 +48,8 @@ int64 sum
 </package>
 ```
 и в файле **CMakeLists.txt** 
-1. добавить в строку **message_generation** в **find_package**
+
+1 добавить в строку **message_generation** в **find_package**
 ```
 # Do not just add this to your CMakeLists.txt, modify the existing text to add message_generation before the closing parenthesis
 find_package(catkin REQUIRED COMPONENTS
@@ -58,7 +59,7 @@ find_package(catkin REQUIRED COMPONENTS
    message_generation
 )
 ```
-2. Расскомментировать блок **add_service_files** с заменой имен файлов srv
+2 Расскомментировать блок **add_service_files** с заменой имен файлов srv
 ```
 ## Generate services in the 'srv' folder
 add_service_files(
@@ -66,7 +67,7 @@ add_service_files(
    AddTwoInts.srv
  )
 ```
-3. Расскоменнтировать блок **generate_messages**
+3 Расскоменнтировать блок **generate_messages**
 ```
 ## Generate added messages and services with any dependencies listed here
 generate_messages(
