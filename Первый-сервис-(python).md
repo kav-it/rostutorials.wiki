@@ -20,6 +20,61 @@ int64 sum
 ```
 > Примечание: Файл с расширением srv содержат описание типов, используемых в сервисе. Подробности синтасиса файлов можно посмотреть [здесь](http://wiki.ros.org/srv)
 
+Теперь нужно объяснить системе сборки ROS, что нужно использовать новый файл описания типов сервиса. Для этого нужно внести правки в 2 файла: **package.xml** и **CMakeLists.txt**
+```xml
+<?xml version="1.0"?>
+<package>
+  <name>my_package</name>
+  <version>0.1.0</version>
+  <description>Описание пакета</description>
+  <maintainer email="author@author.ru">Автор</maintainer>
+  <license>MIT</license>
+
+  <!-- 
+      --------------------------------------------------------
+      Эти две строчки добавлены для использования с srv-файлов 
+      --------------------------------------------------------
+  -->
+  <build_depend>message_generation</build_depend>
+  <run_depend>message_runtime</run_depend>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <run_depend>roscpp</run_depend>
+  <run_depend>rospy</run_depend>
+  <run_depend>std_msgs</run_depend>
+</package>
+```
+и в файле **CMakeLists.txt** 
+1. добавить в строку **message_generation** в **find_package**
+```
+# Do not just add this to your CMakeLists.txt, modify the existing text to add message_generation before the closing parenthesis
+find_package(catkin REQUIRED COMPONENTS
+   roscpp
+   rospy
+   std_msgs
+   message_generation
+)
+```
+2. Расскомментировать блок **add_service_files** с заменой имен файлов srv
+```
+## Generate services in the 'srv' folder
+add_service_files(
+   FILES
+   AddTwoInts.srv
+ )
+```
+3. Расскоменнтировать блок **generate_messages**
+```
+## Generate added messages and services with any dependencies listed here
+generate_messages(
+   DEPENDENCIES
+   std_msgs
+)
+```
+
 ### Код сервиса
 Созданим в папке пакета **my_package** файл server.py
 ```
