@@ -114,6 +114,12 @@ if __name__ == "__main__":
 ```
 
 ### Код клиента сервиса
+Созданим в папке пакета **my_package** файл server.py
+```
+(trusty)user@ubuntu:~$ roscd my_package/scripts/
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ nano client.py
+```
+следующего содержания
 ```python
 #!/usr/bin/env python
 
@@ -142,5 +148,29 @@ if __name__ == "__main__":
     print "Requesting %s+%s" % (x, y)
     print "%s + %s = %s" % (x, y, add_two_ints_client(x, y))
 ```
-### Проверка работы
+Сделаем файл клиента исполняемым
+```
+(trusty)user@ubuntu:~/catkin_ws/src/my_package/scripts$ chmod +x client.py
+```
 
+Выполним сборку проекта
+```
+(trusty)user@ubuntu:~$ cd ~/catkin_ws/
+(trusty)user@ubuntu:~/catkin_ws$ catkin_make
+```
+
+### Проверка работы
+#### Запуск сервера
+```python
+(trusty)user@ubuntu:~$ rosrun my_package server.py 
+Ready to add two ints.
+```
+
+#### Запуск клиента
+```python
+(trusty)user@ubuntu:~$ rosrun my_package client.py 
+/home/user/catkin_ws/src/my_package/scripts/client.py [x y]
+(trusty)user@ubuntu:~$ rosrun my_package client.py 1 2
+Requesting 1+2
+1 + 2 = 3
+```
