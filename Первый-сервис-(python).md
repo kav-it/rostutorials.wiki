@@ -76,6 +76,12 @@ generate_messages(
 )
 ```
 
+Теперь нужно скомпилировать и установить новый тип сервиса
+```
+(trusty)user@ubuntu:~$ cd ~/catkin_ws/
+(trusty)user@ubuntu:~/catkin_ws$ catkin_make install
+```
+
 ### Код сервиса
 Созданим в папке пакета **my_package** файл server.py
 ```
