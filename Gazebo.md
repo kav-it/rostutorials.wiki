@@ -11,3 +11,9 @@
 2 Установка интеграции с ROS (Jade)
 > sudo apt-get install ros-jade-gazebo-ros-pkgs 
 
+Проверка успешной установки (запуск Gazebo из ROS)
+Запуск ROS (если он еще не был запущен)
+> roscore &  
+
+Запуск Gazebo
+> rosrun gazebo_ros gazebo
