@@ -111,3 +111,16 @@
 	</joint>
 </robot>
 ```
+
+Заполним файл display.launch данными
+```xml
+<?xml version="1.0"?>
+<launch>
+	<arg name="model"/>
+	<arg default="False" name="gui"/>
+	<param name="robot_description" textfile="$(arg model)"/>
+	<param name="use_gui" value="$(arg gui)"/>
+	<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+	<node name="robot_state_publisher" pkg="robot_state_publisher" type="state_publisher"/>
+</launch>
+```
