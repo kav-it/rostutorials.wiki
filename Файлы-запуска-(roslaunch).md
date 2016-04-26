@@ -65,13 +65,13 @@
 ```
 
 ```xml
-<group if="уловие 0 или 1" />
+<group if="уcловие 0 или 1" />
 ...
 </group>
 ```
 
 ```xml
-<group unless="уловие 1 или 0 (логика not if)" />
+<group unless="уcловие 1 или 0 (логика not if)" />
 ...
 </group>
 ```
