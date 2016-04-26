@@ -17,3 +17,19 @@
 
 Запуск Gazebo
 > rosrun gazebo_ros gazebo
+
+#### Запуск через ROS
+Для запуска создадим launch-файл *gazebo.launch*:
+```xml
+<launch>
+  <node args="-u -r --verbose -e ode worlds/empty.world" name="gazebo" output="screen" pkg="gazebo_ros" respawn="false" type="gzserver"/>
+  <node name="gazebo_gui" output="screen" pkg="gazebo_ros" respawn="false" type="gzclient"/>
+</launch>
+```
+
+Запуск
+> roslaunch gazebo.launch
+
+Если все выполнено успешно должны запуститься 2 узла:
+* gzserver (пакет gazebo_ros) - сервер gazebo. Фоновый процесс обязательный для работы gazebo
+* gzclient (пакет gazebo_ros) - UI gazebo. Пользовательская среда Gazebo
